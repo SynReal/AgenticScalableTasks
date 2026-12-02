@@ -2643,10 +2643,9 @@ class LocalTaskRuntime:
             # cancelled run.  The packaged task XML is deterministic, so the
             # independent model has the same topology and state vector while
             # giving the probe an unambiguous owner.
-            probe = (self.env_factory or PackagedRoboCasaEnv)(
+            self.probe = (self.env_factory or PackagedRoboCasaEnv)(
                 self.directory, images=False)
-            probe.reset()
-            self.probe = probe
+            self.probe.reset()
         env = self.probe
         if getattr(self.env, 'reset_identity', None) is not None and env.reset_identity != self.env.reset_identity:
             raise NativeEnvironmentMismatch('Native preflight reset does not match live model identity')
