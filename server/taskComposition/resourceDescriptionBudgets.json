@@ -1,0 +1,23 @@
+{
+  "standard/1": {
+    "maxBytes": 134217728,
+    "maxFiles": 1024,
+    "maxFileBytes": 67108864,
+    "maxXmlBytes": 8388608,
+    "chunkBytes": 1048576
+  },
+  "large/1": {
+    "maxBytes": 268435456,
+    "maxFiles": 1024,
+    "maxFileBytes": 67108864,
+    "maxXmlBytes": 8388608,
+    "chunkBytes": 1048576
+  },
+  "large-file/1": {
+    "maxBytes": 268435456,
+    "maxFiles": 1024,
+    "maxFileBytes": 134217728,
+    "maxXmlBytes": 8388608,
+    "chunkBytes": 1048576
+  }
+}

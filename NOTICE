@@ -1,0 +1,11 @@
+Agentic Scalable Tasks
+Copyright SynReal contributors.
+
+Includes task composition, native construction, scene restoration and robot execution
+code adapted from SynReal World Builder under the Apache License, Version 2.0.
+The local application, package storage and deployment interface are standalone.
+
+RoboCasa, robosuite, MuJoCo, Codex CLI, model-viewer and their dependencies
+are obtained separately under their own licenses. No third-party kitchen models,
+textures, datasets, policy weights, provider credentials or runtime recordings
+are included in this source distribution.

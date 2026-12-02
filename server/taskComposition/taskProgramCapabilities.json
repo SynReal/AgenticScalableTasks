@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "synreal-task-program-capabilities/1",
+  "programVersions": ["synreal-task-program/1", "synreal-task-program/2", "synreal-task-program/3", "synreal-task-program/4"],
+  "sceneStarts": { "floor": { "since": 4, "meaning": "Use startFixture=floor for an object resting on the kitchen floor at reset. A built-in scene surface, not a declared furniture fixture or a goal predicate." } },
+  "fixtures": {
+    "counter": { "nativeType": "COUNTER", "initialStates": ["default"] },
+    "sink": { "nativeType": "SINK", "initialStates": ["default", "on", "off"] },
+    "drawer": { "nativeType": "DRAWER", "initialStates": ["default", "open", "closed"] },
+    "cabinet": { "nativeType": "CABINET_WITH_DOOR", "initialStates": ["default", "open", "closed"] },
+    "fridge": { "nativeType": "FRIDGE", "initialStates": ["default", "open", "closed"] },
+    "microwave": { "nativeType": "MICROWAVE", "initialStates": ["default", "open", "closed"] }
+  },
+  "predicates": {
+    "inside": { "refs": ["object", "fixture"], "fixtures": ["sink", "drawer", "cabinet", "fridge", "microwave"], "conflicts": ["outside"], "since": 1, "meaning": "Every object bounding-box corner is inside one live container region; only a contacting floor permits 1 cm model tolerance." },
+    "outside": { "refs": ["object", "fixture"], "fixtures": ["sink", "drawer", "cabinet", "fridge", "microwave"], "conflicts": ["inside"], "since": 2, "meaning": "The full object bounding box is disjoint from EVERY live container region. Partial extraction and grasping while still inside do not pass." },
+    "on": { "refs": ["object", "fixture"], "fixtures": ["counter"], "conflicts": [], "since": 1, "meaning": "Object has native contact with the selected counter." },
+    "grasped": { "refs": ["object", "robot"], "conflicts": ["released"], "since": 1, "meaning": "The specified robot grasps the specified object; does not by itself prove extraction from a container." },
+    "released": { "refs": ["object", "robot"], "conflicts": ["grasped"], "since": 1, "meaning": "The specified robot no longer grasps the specified object." },
+    "open": { "refs": ["fixture"], "fixtures": ["drawer", "cabinet", "fridge", "microwave"], "conflicts": ["closed"], "since": 1, "meaning": "Fixture doors are open (fridge means refrigerated compartment; drawer uses safe travel)." },
+    "closed": { "refs": ["fixture"], "fixtures": ["drawer", "cabinet", "fridge", "microwave"], "conflicts": ["open"], "since": 1, "meaning": "Fixture doors are closed." },
+    "opened_by": { "refs": ["fixture", "robot"], "fixtures": ["drawer", "cabinet", "fridge", "microwave"], "conflicts": [], "since": 3, "meaning": "The specified robot physically contacted the fixture door while its native joint moved from closed to open; presence alone never counts." },
+    "closed_by": { "refs": ["fixture", "robot"], "fixtures": ["drawer", "cabinet", "fridge", "microwave"], "conflicts": [], "since": 3, "meaning": "The specified robot physically contacted the fixture door while its native joint moved from open to closed; presence alone never counts." },
+    "water_on": { "refs": ["fixture"], "fixtures": ["sink"], "conflicts": ["water_off"], "since": 2, "meaning": "The selected sink's native faucet state reports flowing water. This does not measure washing, liquid volume or cleanliness." },
+    "water_off": { "refs": ["fixture"], "fixtures": ["sink"], "conflicts": ["water_on"], "since": 2, "meaning": "The selected sink's native faucet state reports water off; absence of a sensor or invalid state is an error, never off." }
+  }
+}
