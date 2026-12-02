@@ -59,6 +59,7 @@ To exercise the constructor without contacting a model, send the exact command b
 npm test                                      # storage lifecycle and planner boundaries
 "$PY" tests/codex_protocol.py                  # real Codex process, loopback fixture, no model billing
 "$PY" tests/native_http_smoke.py               # real two-scene HTTP / GLB / deletion / restore test
+AST_LIVE_GENERATE=1 "$PY" tests/native_http_smoke.py # same batch through the real chat planner
 AST_LIVE_EXECUTE=1 "$PY" tests/native_http_smoke.py  # additionally run a saved task with your model key
 ```
 

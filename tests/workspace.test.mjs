@@ -2,6 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {randomUUID} from 'node:crypto';import {DatabaseSync} from 'node:sqlite';
+import {officialConstructionCandidate} from '../app/plan.mjs';
+test('a fixed kitchen supports a full batch with distinct, reproducible seeds including retries',()=>{
+ const plan={taskClass:'PickPlaceCounterToSink',layouts:[1],styles:[1]};
+ const candidates=Array.from({length:400},(_,i)=>officialConstructionCandidate(plan,'repeatable-request',i));
+ assert.equal(new Set(candidates.map(c=>c.seed)).size,candidates.length);
+ assert.ok(candidates.every(c=>c.layoutId===1 && c.styleId===1 && c.seed>=0 && c.seed<=0xffffffff));
+ assert.equal(officialConstructionCandidate(plan,'repeatable-request',203).seed,candidates[203].seed);
+});
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ast-store-'));process.env.AST_DATA=dir;process.env.AST_CONFIG=path.join(dir,'test.env');
 fs.writeFileSync(process.env.AST_CONFIG,'AGENT_API_KEY=fixture\n',{mode:0o600});
 const {mutate,state}=await import('../app/workspace.mjs');

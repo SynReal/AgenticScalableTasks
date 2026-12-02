@@ -1,4 +1,5 @@
 """Real offline HTTP -> two native scenes -> preview -> save/discard -> restore.
+Set AST_LIVE_GENERATE=1 to send the batch request through natural-language planning.
 Set AST_LIVE_EXECUTE=1 to also require a real model rollout, native replay and video.
 Only operates on a new temporary workspace; expects installed native dependencies.
 """
@@ -34,8 +35,13 @@ with tempfile.TemporaryDirectory(prefix='ast-smoke-') as temp:
             try: req('/api/state');break
             except OSError: time.sleep(.2)
         sid=req('/api/action',{'op':'new'})['id']
-        j=req('/api/action',{'op':'chat','id':sid,'text':'/create PickPlaceCounterToSink layout=1 style=1 count=2'})
-        finished(j['id'],15);ts=req('/api/state')['tasks'];assert len(ts)==2 and ts[0]['spec']['seed']!=ts[1]['spec']['seed']
+        prompt=('/create PickPlaceCounterToSink layout=1 style=1 count=2' if os.environ.get('AST_LIVE_GENERATE')!='1'
+                else '请帮我生成两个不同种子的厨房任务：机器人把一个放在台面上的物品抓起来，放进水槽。使用 RoboCasa 原生 PickPlaceCounterToSink、布局 1、风格 1，物品按原生任务采样即可。')
+        j=req('/api/action',{'op':'chat','id':sid,'text':prompt})
+        finished(j['id'],15);s=req('/api/state');ts=s['tasks']
+        assert len(ts)==2, s['messages'][-1]['text']
+        assert ts[0]['spec']['seed']!=ts[1]['spec']['seed']
+        assert all((t['spec']['taskClass'], t['spec']['layoutId'], t['spec']['styleId'])==('PickPlaceCounterToSink',1,1) and not t['saved'] for t in ts)
         for t in ts:
             with urllib.request.urlopen(origin+'/media/preview/'+t['id']) as p: assert p.read(4)==b'glTF'
         a,b=[t['id'] for t in ts];req('/api/action',{'op':'save','ids':[a]});req('/api/action',{'op':'delete','id':sid})

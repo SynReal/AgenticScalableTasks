@@ -14,4 +14,4 @@ def check(path):
         assert np.array_equal(live.sim.data.qpos,probe.sim.data.qpos)
         assert not live._check_success() and not probe._check_success()
         print('PASS: independent live and rehearsal environments match the saved episode.')
-if __name__=='__main__':check(Path(sys.argv[1]))\n
+if __name__=='__main__':check(Path(sys.argv[1]))
