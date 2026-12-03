@@ -1,0 +1,30 @@
+{
+  "Warm-Ivory": {
+    "file": "cab-warm-ivory.webp",
+    "rough": 0.62
+  },
+  "Smoky-Lilac": {
+    "file": "cab-smoky-lilac.webp",
+    "rough": 0.66
+  },
+  "Muted-Khaki": {
+    "file": "cab-muted-khaki.webp",
+    "rough": 0.76
+  },
+  "Brick-Red": {
+    "file": "cab-brick-red.webp",
+    "rough": 0.67
+  },
+  "Dark-Espresso": {
+    "file": "cab-dark-espresso.webp",
+    "rough": 0.7
+  },
+  "Honey-Wood": {
+    "file": "cab-honey-wood.webp",
+    "rough": 0.8
+  },
+  "Navy-Blue": {
+    "file": "cab-navy-blue.webp",
+    "rough": 0.64
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kitchen-50 task gallery | AgenticTask</title>
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="gallery.css">
+  <script defer src="data/kitchen-50.js"></script><script defer src="js/gallery.js"></script>
+</head>
+<body>
+  <header><div class="gallery-wrap gallery-bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="29" height="29" alt=""><span>Agentic<strong>Task</strong></span></a><a href="index.html#kitchen-50">← Project overview</a></div></header>
+  <main class="gallery-wrap gallery-main">
+    <div class="gallery-intro"><div><h1>Kitchen-50</h1><p>Explore 50 generated RoboCasa tasks across seven kitchen activities. Open any task to compare its workspace and robot views at the same initial state.</p></div><a class="download" href="https://huggingface.co/datasets/jimmy-zhou/AgenticTask-Kitchen-50/resolve/main/examples.parquet?download=true">Download dataset <span aria-hidden="true">↓</span></a></div>
+    <div class="browser-layout">
+      <aside><h2>Task themes</h2><div id="themes" role="group" aria-label="Filter by theme"></div></aside>
+      <section aria-labelledby="list-title"><div class="list-heading" aria-live="polite"><h2 id="list-title">All tasks</h2><span id="task-count"></span></div><div id="cards"></div></section>
+    </div>
+    <noscript>Enable JavaScript to browse the gallery.</noscript>
+  </main>
+  <dialog id="task-detail" aria-labelledby="detail-title">
+    <div class="detail-toolbar"><span>Kitchen-50</span><button id="dismiss" type="button" autofocus aria-label="Close task details">Close ×</button></div>
+    <div class="detail-body">
+      <div><figure class="detail-figure"><img id="task-image" width="1200" height="900" alt=""></figure>
+        <div class="view-switch" role="group" aria-label="Initial state view"><button type="button" data-view="scene" aria-pressed="true">Workspace</button><button type="button" data-view="robot" aria-pressed="false">Robot view</button></div>
+      </div>
+      <div class="detail-copy"><span id="detail-theme"></span><h2 id="detail-title"></h2><p id="instruction"></p>
+        <dl><div><dt>Task class</dt><dd id="task-id"></dd></div><div><dt>Layout · Style</dt><dd id="configuration"></dd></div><div><dt>Robot</dt><dd id="robot"></dd></div></dl>
+      </div>
+    </div>
+  </dialog>
+</body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title id="task">Pick-and-place task lab</title><link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="study.css"><link rel="stylesheet" href="embed.css">
+</head><body><main id="workbench">
+  <div id="data-flow-layer" aria-hidden="true" inert></div>
+  <section class="title" aria-labelledby="instruction-title"><div>
+    <div class="instruction-heading"><h1 id="instruction-title">Task instruction</h1><span class="instruction-tip"><span class="pointer-tip">Click or scroll a word to change it.</span><span class="touch-tip">Tap or swipe a word to change it.</span></span></div>
+    <div class="sentence" role="group" aria-labelledby="instruction-title"><span class="clause"><span>Move</span> <select id="pick-word" disabled aria-label="Object for the next batch"><option>any object</option></select></span> <span class="clause"><span>to</span> <select id="place-word" disabled aria-label="Place for the next batch"><option>any place</option></select><span class="period">.</span></span></div>
+    <span class="sr-only" id="word-help">Use arrow keys, scroll, or drag. Press Enter or click the selected word to browse examples. Generate 9 tasks to apply.</span>
+  </div><button id="shuffle" disabled aria-describedby="batch-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.6 0 3.2-2 4.6-4.5M13.5 9C15 7 16 6 18 6h3m-4-4 4 4-4 4"/></svg>Generate 9 tasks</button></section>
+  <div class="rack" id="rack"><canvas id="surface" aria-hidden="true"></canvas>
+    <div class="example-strip"><div class="choice-tools"><button type="button" id="show-options" aria-controls="choice-groups" aria-expanded="false"><span>Demo examples</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><p id="batch-note" role="status"></p></div><div id="choice-groups" hidden><p>These choices are for this pick-and-place demo. Other task families have different objects and places.</p></div></div>
+    <section class="handoff" id="handoff" data-stage="idle" aria-label="Agent handoff, method illustration">
+      <div class="handoff-caption"><span>Method illustration</span><span id="flow-instruction"></span></div>
+      <ol class="flow-line" aria-describedby="flow-description">
+        <li class="flow-generator"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 13-4l3 3m0-5v5h-5M20 14a8 8 0 0 1-13 4l-3-3m0 5v-5h5"/></svg></span><strong>Generation agent</strong><small>Bind · build · check</small></li>
+        <li class="flow-record"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><strong>Shared task record</strong><small class="scene-branch"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v6h8m-3-3 3 3-3 3"/></svg>9 scenes</small></li>
+        <li class="flow-executor"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arm-glyph" d="M3 21h9m-7-1 2-7 6-7m2 1 4 3m-2-1-1 4 3 2m2-5 1 3-2 2"/><circle class="arm-glyph" cx="14" cy="5.5" r="2"/><circle class="arm-glyph" cx="7.5" cy="13" r="2"/><path class="ready-glyph" d="m4 12 5 5L20 6"/></svg></span><strong>Execution agent</strong><small id="flow-status" role="status" aria-live="polite">Restore · select skills</small></li>
+      </ol>
+      <p class="sr-only" id="flow-description">The agents have separate histories. The generation agent binds entities, constructs the task and uses checks to revise allowed settings, keeping the goal, constraints and robot limits fixed. The execution agent restores the saved state and uses bindings and observed geometry to choose skills. In this demo, nine authored replays illustrate the handoff; readiness is not independent execution validation.</p>
+    </section>
+    <section class="maincol" aria-label="Selected scene"><div class="view" id="view" tabindex="0" role="region" aria-label="Main 3D view. Drag or use arrow keys to orbit all nine cameras." aria-describedby="scene-instruction"><svg id="bindings" aria-hidden="true" data-shown="false"></svg><div id="badge">01 / 09</div><div id="notice" role="status">Generate a batch to see the scenes.</div></div><div class="viewbar"><p id="scene-instruction" aria-live="polite" aria-atomic="true">No scene selected.</p><span id="orbitHint">Drag to orbit all</span><button id="reset" disabled aria-label="Reset all cameras" title="Reset all cameras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button></div></section>
+    <aside><div class="railtitle"><h2>Scene bank</h2><span>Linked views</span></div><div id="grid" role="group" aria-label="Choose main scene"></div></aside>
+  </div>
+  <section class="transport" aria-label="Synchronized playback"><button id="play" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playicon" d="M5 3v14l11-7z"/></svg><span>Execute all nine</span></button><div class="timeline"><label for="time">Shared timeline</label><span id="phase">Approach</span><input id="time" type="range" min="0" max="10.4" step="0.01" value="0" disabled></div><output for="time" id="clock">0.0 / 10.4 s</output></section>
+</main><script type="module" src="start.js"></script></body></html>

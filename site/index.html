@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation | AgenticTask</title>
+  <meta name="description" content="Two agents use a shared task record to build tasks in simulation and test robot execution. Watch the research film and examine the manuscript results.">
+  <meta name="site-kind" content="software"><meta name="page-type" content="software"><meta name="theme-color" content="#f7fafc">
+  <meta property="og:title" content="Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation"><meta property="og:type" content="website"><meta property="og:description" content="Task generation and robot execution, connected by a shared task record."><meta property="og:image" content="assets/research/overview.webp"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="joint-traces.css"><link rel="stylesheet" href="extensions.css">
+  <script defer src="data/research.js"></script><script defer src="js/motion.js"></script><script defer src="js/published.js"></script><script defer src="js/research.js"></script><script defer src="js/joint-traces.js"></script>
+<script>
+// Direct visits open the original research film. Explicit section links take precedence.
+if (!location.hash) addEventListener('DOMContentLoaded', () => {
+  if (location.hash) return;
+  history.replaceState(null, '', location.pathname + location.search + '#overview');
+  document.getElementById('overview').scrollIntoView({behavior:'instant',block:'start'});
+}, {once:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="wrap bar"><a class="brand" href="#top"><img src="assets/mark.svg" width="29" height="29" alt=""><span>Agentic<strong>Task</strong></span></a><nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#lab">Task lab</a><a href="#method">Method</a><a href="#recordings">Recordings</a><a href="#results">Results</a><a href="#resources">Resources</a></nav></div></header>
+<main id="main">
+  <section class="hero" id="hero" aria-labelledby="title" data-enter><div class="wrap hero-grid">
+    <div class="byline"><ul class="company-branding" aria-label="Company branding">
+      <li class="industry-affiliation"><img src="assets/research/style3d.png" alt="Style3D" width="748" height="199"><span>Linctex</span></li>
+    </ul></div>
+    <div class="hero-copy"><h1 id="title">Agentic Scaling of <em>Embodied Tasks</em> in Simulation for Synthetic Data Collection and Policy Evaluation</h1>
+      <ul class="paper-byline" aria-label="Paper authors">
+        <li>Kang Wang</li>
+        <li>Xiaolei Zhou<sup>*</sup></li>
+        <li>Xiaoyu Wu</li>
+        <li>Zhendong Wang<sup>*</sup></li>
+      </ul>
+      <div class="correspondence-note">* Corresponding authors</div>
+      <p>A request like “place a cup in the sink” can define a whole collection of robot tasks. In RoboCasa, the generation agent varies the objects and kitchen layouts. The execution agent tests whether the robot can still achieve the requested goal.</p><div class="actions"><a class="primary" href="#overview">Watch demo <span aria-hidden="true">↓</span></a><a class="text-link" id="paper-link" href="assets/research/AgenticTask.pdf">Read the paper <span aria-hidden="true">↗</span></a><a class="text-link" href="#citation">Cite this work</a></div><nav id="hero-resources" aria-label="More project resources" hidden></nav></div>
+    <figure class="hero-art"><div class="station"><img src="assets/research/station.webp" width="745" height="459" fetchpriority="high" alt="Illustration of a robot arm poised above a peach beside a kitchen sink."></div><figcaption><span class="index">Task illustration</span><span>Place the peach in the sink.</span></figcaption></figure>
+  </div></section>
+  <section class="band overview" id="overview" aria-labelledby="film-title"><div class="wrap split">
+    <div class="film-copy"><div class="eyeline">01 <b></b> Research demo</div><h2 id="film-title">From counter to sink</h2><p>Follow a request to move a banana from the counter into the sink, from task generation to the robot’s final placement.</p><p>Watch the execution agent place the banana in the sink, then see how one instruction becomes 50 variations of the task.</p><div class="film-meta">01:23 <i></i> Conference demo · English captions</div></div>
+    <div class="film-player"><video id="conference" width="1200" height="675" controls playsinline preload="none" aria-labelledby="film-title"></video><p class="media-error" hidden></p><noscript><a href="assets/research/task-generation-1080p60.mp4">Play the 1080p web version</a></noscript><div id="film-caption" class="film-caption"><span>Web player · 1080p</span></div></div>
+  </div><figure class="wrap layouts"><div class="layout-images"><figure><img loading="lazy" src="assets/research/enclosed.webp" alt="Enclosed kitchen simulation environment"><figcaption>Enclosed kitchen</figcaption></figure><figure><img loading="lazy" src="assets/research/lshape.webp" alt="L-shaped kitchen simulation environment"><figcaption>L-shaped kitchen</figcaption></figure><figure><img loading="lazy" src="assets/research/peninsula.webp" alt="Peninsula kitchen simulation environment"><figcaption>Peninsula kitchen</figcaption></figure></div><figcaption>Three RoboCasa layouts used for task variation in the paper.</figcaption></figure></section>
+  <section class="band task-lab" id="lab" aria-labelledby="lab-title"><div class="wrap">
+    <div class="lab-intro"><h2 id="lab-title">Interactive task lab</h2><p>Choose what to move and where to place it. Replay nine variations side by side.</p></div>
+    <div id="lab-host"><p id="lab-fallback">The interactive lab needs JavaScript and an HTTP connection to this site. You can also <a href="#recordings">watch the recorded tasks</a>.</p></div>
+    <p class="lab-evidence">Authored motion replay. No live agent or independent physics validation.</p>
+  </div></section>
+  <section class="band method" id="method" aria-labelledby="method-title"><div class="wrap"><div class="eyeline">02 <b></b> Method</div><div class="spread"><h2 id="method-title">One record,<br>two agents.</h2><p>The task record identifies the object, its destination, the initial state and the success condition. Both agents use these bindings throughout generation and execution.</p></div>
+    <figure class="framework"><img loading="lazy" width="1260" height="812" src="assets/paper-framework.webp" alt="Manuscript framework: a generation loop constructs, checks and repairs a candidate; the execution loop restores its state, grounds actions in geometry and checks the rollout."><figcaption><span>Fig. 3 · Task generation and execution testing. Trajectories are illustrative.</span><a href="assets/paper-framework.pdf">Original figure (PDF) ↗</a></figcaption></figure>
+    <div class="columns"><article><span class="index">01 / Specify</span><h3>Keep the intent fixed.</h3><p>For a cup-to-sink request, the cup and layout may vary. Every instance still starts with a cup on the counter and calls for placing it inside the sink.</p></article><article><span class="index">02 / Construct</span><h3>Revise the configuration.</h3><p>The generation agent samples a supported configuration and builds it in RoboCasa. If a check fails, the agent revises the permitted fields and tests the candidate again.</p></article><article><span class="index">03 / Execute</span><h3>Test the original goal.</h3><p>The execution agent restores the scene, locates the relevant parts and selects a robot skill. An independent checker compares the rollout with the original task goal.</p></article></div>
+    <details class="record-notes"><summary>What the agents share</summary><p>The agents keep separate interaction histories. The semantic specification fixes the interaction and the requirements that must be preserved. The task record binds roles to entities, initial conditions, goals and constraints. The geometric scene graph describes observed objects, parts, regions and relations—not the desired end state.</p><p>Revision may change supported configuration fields, never the goal, constraints or robot limits. During execution, feedback can trigger replanning or recovery without changing the criteria used for the independent verdict.</p></details>
+  </div></section>
+  <section class="band recordings" id="recordings" aria-labelledby="record-title"><div class="wrap"><div class="eyeline">03 <b></b> Recorded trajectories</div><div class="spread"><h2 id="record-title">Four successful rollouts</h2><p>The robot places a peach, turns a toaster oven knob and closes a dishwasher door. The fourth task requires two placements in sequence. Each recording reaches its task’s success condition.</p></div>
+    <div class="trace-study" data-joint-study data-lazy></div>
+    <noscript><p>Watch the recorded tasks: <a href="assets/tracks/PickPlaceCounterToSink.mp4">Place in sink</a> · <a href="assets/tracks/AdjustToasterOvenTemperature.mp4">Turn oven knob</a> · <a href="assets/tracks/CloseDishwasher.mp4">Close dishwasher</a> · <a href="assets/tracks/ArrangeVegetables.mp4">Arrange vegetables</a>.</p></noscript>
+    <p class="figure-link"><a href="assets/paper-execution-tracks.pdf">View the five keyframes for each task (PDF) ↗</a></p></div></section>
+  <section class="band results" id="results" aria-labelledby="result-title"><div class="wrap"><div class="eyeline">04 <b></b> Manuscript results</div><div class="spread"><h2 id="result-title">Task collection and execution</h2><p>The AgenticTask collection contains 16,450 saved task instances. Generation averaged 166.97 saved instances per hour over 98.52 hours, including pauses and retries.</p></div>
+    <div class="numbers">
+      <article><div><span class="index">Table 1 / Construction</span><strong>80.94%</strong><h3>Construction yield</h3><p>Across 20,323 construction attempts, 16,450 produced a saved task instance. Repair accounted for 1,630 of those saves.</p></div></article>
+      <article><div><span class="index">Table 1 / Screening</span><strong>62.26%</strong><h3>Physical screening pass rate</h3><p>Of the 20,323 construction attempts, this share passed the physical checks configured for the task.</p></div></article>
+      <article><div><span class="index">§4.4 / Execution</span><strong>≈38%</strong><h3>Execution success rate</h3><p>Among the tasks tested by the execution agent, about 38 in 100 reached their original goal under the specified constraints.</p></div></article>
+    </div>
+    <div class="repair"><div><h3>Repair versus resampling</h3><p>Diagnostic repair raised the share of initial candidates saved by 0.7 percentage points and added 1.7 seconds per saved record.</p></div><table><caption class="sr">Matched comparison from Table 2</caption><thead><tr><th scope="col">Condition</th><th scope="col">Saved</th><th scope="col">s / save</th><th scope="col">Calls / save</th></tr></thead><tbody><tr><th scope="row">Resampling</th><td>96.5%</td><td>21.6</td><td>0.12</td></tr><tr><th scope="row">Diagnostic repair</th><td>97.2%</td><td>23.3</td><td>0.31</td></tr></tbody></table></div>
+    <p class="boundary"><b>Reading the evidence.</b> Checks can pass, fail or remain unknown. A required unknown is not a pass. Construction acceptance is not execution success; robot feasibility probes are partial. A successful rollout supports its tested configuration only. A failed attempt does not prove infeasibility.</p>
+  </div></section>
+  <section class="band resources" id="resources" aria-labelledby="res-title"><div class="wrap"><div class="eyeline">05 <b></b> Resources</div><div class="resource-intro"><h2 id="res-title">Research resources</h2><p class="authors">Kang Wang · Xiaolei Zhou · Xiaoyu Wu · Zhendong Wang</p></div><article class="sample-collection" id="kitchen-50" aria-labelledby="sample-title">
+      <div class="sample-heading"><div><h3 id="sample-title">AgenticTask Kitchen-50</h3>
+      <p>One task from each of seven kitchen activities. Select an example to compare the workspace and robot views.</p></div>
+      <div class="sample-controls" role="group" aria-label="Scroll featured tasks"><button type="button" aria-label="Previous examples" aria-controls="featured-tasks" disabled>←</button><button type="button" aria-label="Next examples" aria-controls="featured-tasks">→</button></div></div>
+      <div class="sample-window"><div id="featured-tasks" class="sample-grid" role="region" aria-label="Featured tasks by theme">
+        <a class="sample-link" href="gallery.html?task=CoffeeSetupMug"><figure><img loading="lazy" src="assets/kitchen-50/gallery/CoffeeSetupMug-thumb.webp" width="440" height="330" alt=""><figcaption><small>Basic manipulation</small><strong>Set up the coffee mug</strong></figcaption></figure></a>
+        <a class="sample-link" href="gallery.html?task=PrepareSandwichStation"><figure><img loading="lazy" src="assets/kitchen-50/gallery/PrepareSandwichStation-thumb.webp" width="440" height="330" alt=""><figcaption><small>Food preparation</small><strong>Prepare a sandwich station</strong></figcaption></figure></a>
+        <a class="sample-link" href="gallery.html?task=ToastBagel"><figure><img loading="lazy" src="assets/kitchen-50/gallery/ToastBagel-thumb.webp" width="440" height="330" alt=""><figcaption><small>Cooking and heating</small><strong>Toast a bagel</strong></figcaption></figure></a>
+        <a class="sample-link" href="gallery.html?task=GarnishCake"><figure><img loading="lazy" src="assets/kitchen-50/gallery/GarnishCake-thumb.webp" width="440" height="330" alt=""><figcaption><small>Baking and desserts</small><strong>Garnish the cake</strong></figcaption></figure></a>
+        <a class="sample-link" href="gallery.html?task=ServeTea"><figure><img loading="lazy" src="assets/kitchen-50/gallery/ServeTea-thumb.webp" width="440" height="330" alt=""><figcaption><small>Drinks and refreshments</small><strong>Serve the tea</strong></figcaption></figure></a>
+        <a class="sample-link" href="gallery.html?task=SetupWineGlasses"><figure><img loading="lazy" src="assets/kitchen-50/gallery/SetupWineGlasses-thumb.webp" width="440" height="330" alt=""><figcaption><small>Serving and storage</small><strong>Set the wine glasses</strong></figcaption></figure></a>
+        <a class="sample-link" href="gallery.html?task=StackBowlsInSink"><figure><img loading="lazy" src="assets/kitchen-50/gallery/StackBowlsInSink-thumb.webp" width="440" height="330" alt=""><figcaption><small>Cleaning and tidying</small><strong>Stack bowls in the sink</strong></figcaption></figure></a>
+      </div></div>
+      <div class="sample-actions"><a class="primary" href="gallery.html">Browse all 50 tasks →</a><a class="text-link" href="https://huggingface.co/datasets/jimmy-zhou/AgenticTask-Kitchen-50/resolve/main/examples.parquet?download=true">Download dataset <span aria-hidden="true">↓</span></a></div>
+    </article><ul id="links"><li><a href="assets/research/AgenticTask.pdf">Manuscript PDF</a></li><li><a href="https://huggingface.co/datasets/jimmy-zhou/AgenticTask-Kitchen-50">Kitchen-50 on Hugging Face</a></li><li>Synreal World Platform <small>Coming soon</small></li></ul></div></section>
+  <section id="citation" class="wrap citation" aria-labelledby="citation-title">
+    <div class="citation-heading"><h2 id="citation-title">Cite this work</h2><div class="citation-tools">
+      <button type="button" id="copy-citation" hidden>Copy BibTeX</button>
+      <a class="text-link" href="AgenticTask.bib" download>Download .bib</a>
+    </div></div>
+    <pre><code id="bibtex">@misc{wang2026agentictask,
+  author = {Wang, Kang and Zhou, Xiaolei and Wu, Xiaoyu and Wang, Zhendong},
+  title  = {Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://zxl502.github.io/AgenticTask/}
+}</code></pre>
+    <span role="status" id="citation-status"></span>
+  </section>
+</main>
+<dialog id="video-viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button type="button" class="viewer-close" autofocus>Close <span aria-hidden="true">×</span></button></div>
+  <div class="viewer-screen"></div>
+</dialog>
+<footer><div class="wrap"><span>AgenticTask</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

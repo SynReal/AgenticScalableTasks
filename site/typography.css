@@ -1,0 +1,6 @@
+:root {
+  --site-font-family: "Times New Roman", Times, "Liberation Serif", "Noto Serif", serif;
+}
+body, button, input, select, textarea, pre, code, kbd, samp {
+  font-family: var(--site-font-family);
+}

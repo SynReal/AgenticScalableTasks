@@ -1,5 +1,7 @@
 # Agentic Scalable Tasks
 
+**[Open the interactive project website →](https://synreal.github.io/AgenticScalableTasks/)**
+
 A local chat workspace for creating and executing RoboCasa manipulation tasks. Describe a kitchen task, inspect the generated scene, and decide whether to save it. Run a saved task with the Codex execution agent and inspect its native result, recording and request count in the conversation.
 
 This repository contains the Add Task feature: the planner, RoboCasa constructors, MuJoCo execution and replay checks, and a local web interface. You do not need a SynReal account, database or running service. The two external inputs are the upstream simulation assets and a model provider you configure yourself.

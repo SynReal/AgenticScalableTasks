@@ -1,0 +1,46 @@
+{
+  "porcelain-white": {
+    "file": "top-porcelain-white.webp",
+    "label": "Porcelain White",
+    "tone": "light",
+    "source": "Porcelain-White-BaseColor.png",
+    "sha256": "7e5c1f1af43db38c835bc1f1586ba00d653bce88d157ad9ddc3782c16a998aed"
+  },
+  "warm-ivory": {
+    "file": "top-warm-ivory.webp",
+    "label": "Warm Ivory",
+    "tone": "light",
+    "source": "Warm-Ivory-BaseColor.png",
+    "sha256": "5dd02f02091f5ca008181b514924f56b6bec95587eff03ec3ae4a4080159068b"
+  },
+  "cool-light-gray": {
+    "file": "top-cool-light-gray.webp",
+    "label": "Cool Light Gray",
+    "tone": "light",
+    "source": "Cool-Light-Gray-BaseColor.png",
+    "sha256": "2828af8df7684ff3ec9c46371af51b5191ea2ec978e162eb44b08d01dc9b580e"
+  },
+  "light-sand": {
+    "file": "top-light-sand.webp",
+    "label": "Light Sand",
+    "tone": "light",
+    "source": "Light-Sand-BaseColor.png",
+    "sha256": "f12cbffbb304539d9659356958ae5e10e1e4e34aeb33204d316b77a9e24bd679"
+  },
+  "graphite": {
+    "file": "top-graphite.webp",
+    "label": "Soft graphite",
+    "tone": "dark",
+    "source": "robocasa-web-kitchens-batch-02/processed/Style/Layout-27/Texture-08.png",
+    "sha256": "da63958ec88c340fd165d07c16e46e11b55f53e7beb768516727ae635df64da4",
+    "treatment": "Demo colorway; low-contrast source countertop grain"
+  },
+  "basalt": {
+    "file": "top-basalt.webp",
+    "label": "Warm basalt",
+    "tone": "dark",
+    "source": "robocasa-web-kitchens-batch-02/processed/Style/Layout-53/Texture-10.png",
+    "sha256": "061bd0ffdc979090549280bafaa0cc16e4d9ceecb3ec4d825257a09ba44aa510",
+    "treatment": "Demo colorway; low-contrast source countertop grain"
+  }
+}

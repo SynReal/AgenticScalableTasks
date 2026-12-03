@@ -1,0 +1,1 @@
+export const names={layout:{bench:'L-worktop',52:'Layout 52',53:'Layout 53',27:'Layout 27',43:'Layout 43'},object:{peach:'Peach',green:'Avocado',reamer:'Citrus reamer',can:'Food can'},target:{sink:'Sink',board:'Cutting board',shelf:'Cabinet shelf'}};
