@@ -34,14 +34,14 @@ function removeTask(t){fs.rmSync(pkg(t.id),{recursive:true,force:true});del.run(
 const queue=(parent,type,info)=>make('job',parent,{type,status:'queued',...info});
 export function mutate(body){
   const {op,id}=body;
-  if(op==='new')return make('session',null,{name:'新会话',dialogue:[]});
+  if(op==='new')return make('session',null,{name:'New conversation',dialogue:[]});
   if(op==='rename'){const s=get(id,'session');return save({...s,name:string(body.name,120)})}
   if(op==='delete'){get(id,'session');if(jobs().some(j=>j.parent===id&&active(j)))throw Error('Please wait for the active job to finish.');
     for(const t of tasks().filter(t=>t.parent===id&&!t.saved))removeTask(t);
     db.prepare("DELETE FROM rows WHERE parent=? AND (kind='message' OR kind='job' AND json_extract(body,'$.type')='generate')").run(id);del.run(id);return {}}
   if(op==='chat'){const s=get(id,'session'),text=string(body.text,6000);
     if(jobs().some(j=>j.parent===id&&active(j)&&j.type==='generate'))throw Error('The previous message is still processing.');
-    msg(id,'user',text);if(s.name==='新会话')save({...s,name:text.slice(0,40)});return queue(id,'generate',{text})}
+    msg(id,'user',text);if(s.name==='New conversation')save({...s,name:text.slice(0,40)});return queue(id,'generate',{text})}
   if(!['save','discard','run'].includes(op))throw Error('Unknown operation');
   if(!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>100||new Set(body.ids).size!==body.ids.length)throw Error('Select 1–100 unique tasks');
   const selected=body.ids.map(i=>get(i,'task'));
@@ -62,7 +62,7 @@ async function generate(j){
   // A whole command is also an offline smoke test. No free-text clause may be ignored.
   const explicit=/^\/create ([A-Z][a-zA-Z0-9]+) layout=(\d+) style=(\d+)(?: count=(\d+))?$/.exec(text);
   if(explicit){const n=Number(explicit[4]||1);if(n<1||n>100)throw Error('Batch size: 1–100');
-    const r=await p({text:'创建官方原生任务草稿：'+explicit[1]+'，layout='+explicit[2]+'，style='+explicit[3]});
+    const r=await p({text:'Create an official native task draft: '+explicit[1]+', layout='+explicit[2]+', style='+explicit[3]});
     plan={...r.plan,count:n};dialogue=[];
   }else{
     if(!dialogue.length&&sessionFacts(s.id).length){
@@ -100,7 +100,7 @@ async function generate(j){
     }
     if(!accepted)throw Error('Created '+j.completed+'/'+plan.count+'. '+last.message+' (jobs/'+j.id+'/build.log)');
   }
-  say(s.id,'已生成 '+j.completed+' 个草稿。可以先预览，再决定保存或执行。');
+  say(s.id,'Generated '+j.completed+' draft'+(j.completed===1?'':'s')+'. Preview them before deciding whether to save or run them.');
 }
 let busy=false;
 export async function pump(){

@@ -1,6 +1,6 @@
 # Agentic Scalable Tasks
 
-A local chat workspace for creating and executing RoboCasa manipulation tasks. Describe a kitchen task, inspect the generated scene, and decide whether to save it. Run a saved task with the Codex execution agent and inspect its native result, recording and request count in the conversation. [中文部署指南](README.zh-CN.md)
+A local chat workspace for creating and executing RoboCasa manipulation tasks. Describe a kitchen task, inspect the generated scene, and decide whether to save it. Run a saved task with the Codex execution agent and inspect its native result, recording and request count in the conversation.
 
 This repository contains the Add Task feature: the planner, RoboCasa constructors, MuJoCo execution and replay checks, and a local web interface. You do not need a SynReal account, database or running service. The two external inputs are the upstream simulation assets and a model provider you configure yourself.
 
@@ -24,7 +24,9 @@ npm run catalog
 install -m 600 .env.example .env
 ```
 
-Edit **`.env`** locally. Set `AGENT_API_KEY` and `AGENT_MODEL` to a model available to your account. The provider must support the **Responses API**, strict JSON-schema output for generation, function tools for execution, and the requested reasoning effort. `AGENT_API_BASE_URL` defaults to the public OpenAI API. `GENERATION_MODEL` can select a different generation model. The example uses the reference models (gpt-6.2-sol for generation and gpt-6.2-astra for execution); use IDs granted by your provider. The execution agent starts the pinned local Codex binary; a Codex subscription/login, Pi policy weights and a separate platform deployment are not required. Restart after editing the file.
+Edit **`.env`** locally. Set `AGENT_API_KEY` and `AGENT_MODEL` to a model available to your account. The provider must support the **Responses API**, strict JSON-schema output for generation, function tools for execution, and the requested reasoning effort. `AGENT_API_BASE_URL` defaults to the public OpenAI API. `GENERATION_MODEL` can select a different generation model. The example uses the reference models (gpt-6.2-sol for generation and gpt-6.2-astra for execution); use IDs granted by your provider.
+
+The app has two agent harnesses. The task-generation harness interprets chat requests through the configured Responses API and builds native RoboCasa scenes. The task-execution harness starts the pinned local **Codex CLI 0.148.0** as the execution agent; Codex uses the configured execution model and native simulation tools to plan and validate robot actions. A Codex subscription/login, Pi policy weights and a separate platform deployment are not required. Restart after editing `.env`.
 
 ```bash
 npm start
@@ -34,9 +36,9 @@ Open **http://127.0.0.1:8087** on that computer. Keep the terminal open. The ser
 
 ## Try the whole workflow
 
-1. Click **新建会话** (new conversation). Try “Create two tasks in which the robot opens the fridge.” When a goal is ambiguous the planner can ask a follow-up. After creation, ask what objects the scene actually contains.
-2. Click **预览场景** for a rotatable 3D view of the generated **initial** state. Each draft also shows the native instruction, layout, style, seed and object evidence. A preview is not a successful rollout.
-3. **保存** keeps the task in the library; **保存并执行** saves it and enqueues a real rollout. Group controls save or run a batch (1–100 drafts/request). A failed member or rollout is reported; completed drafts remain available. Deleting a conversation removes its unsaved drafts; saved tasks and their results remain in **已保存的任务**.
+1. Click **New conversation**. Try “Create two tasks in which the robot opens the fridge.” When a goal is ambiguous, the planner can ask a follow-up. After creation, ask what objects the scene actually contains.
+2. Click **Preview scene** for a rotatable 3D view of the generated **initial** state. Each draft also shows the native instruction, layout, style, seed and object evidence. A preview is not a successful rollout.
+3. **Save** keeps the task in the library; **Save & run** saves it and enqueues a real rollout. Group controls save or run a batch (1–100 drafts/request). A failed member or rollout is reported; completed drafts remain available. Deleting a conversation removes its unsaved drafts; saved tasks and their results remain in **Saved tasks**.
 4. The execution card shows the run status, elapsed time, request count, control steps, and an MP4 when produced. A successful single-robot run requires an actual Codex tool decision, the native goal, and successful physics replay. Generating a goal does not guarantee a policy can solve it. Batch runs are sequential and results belong to each scene.
 
 To exercise the constructor without contacting a model, send the exact command below in chat (including the leading slash). The task class, layout and style must exist in the local catalog.
