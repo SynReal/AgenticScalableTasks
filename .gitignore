@@ -9,3 +9,9 @@ __pycache__/
 *.pyc
 *.log
 .DS_Store
+
+# Private manuscript and exported figures
+AgenticTask.pdf
+paper-framework.pdf
+paper-framework.webp
+paper-execution-tracks.pdf

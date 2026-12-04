@@ -8,7 +8,6 @@ window.RESEARCH = {
     {title:'Arrange the vegetables',tab:'Arrange vegetables',src:'assets/tracks/ArrangeVegetables.mp4',poster:'assets/research/arrange.webp',trace:{task:'ArrangeVegetables',file:'data/ArrangeVegetables.joints.json',videoSha256:'fcae54042d3f8035915f911ac66e54bb2ae39fc38390a778a47014c69d6457ea'}}
   ],
   resources:[
-    {id:'paper',name:'Manuscript PDF',url:'assets/research/AgenticTask.pdf'},
     {name:'Kitchen-50 on Hugging Face',shortName:'Hugging Face',url:'https://huggingface.co/datasets/jimmy-zhou/AgenticTask-Kitchen-50'},
     {name:'Synreal World Platform',shortName:'Synreal World',url:null},
     {name:'GitHub Pages',url:'#top'}
