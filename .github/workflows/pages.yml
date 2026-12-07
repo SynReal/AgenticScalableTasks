@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'scripts/build_pages.py'
+      - 'scripts/check_pages_load.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -28,8 +30,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare fast-loading homepage
+        run: python3 scripts/build_pages.py "$RUNNER_TEMP/pages"
+      - name: Check homepage loading budgets and interactive sections
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pages-check"
+          "$RUNNER_TEMP/pages-check/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/pages-check/bin/python" scripts/check_pages_load.py "$RUNNER_TEMP/pages" --browser "$(command -v google-chrome)"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: ${{ runner.temp }}/pages
       - uses: actions/deploy-pages@v4
         id: deployment

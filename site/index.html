@@ -2,20 +2,23 @@
 <html lang="en" data-type="software">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Prioritize the visible section before the parser reaches its artwork.
+    const landing = location.hash;
+    const firstImage = !landing || landing === '#overview' ? 'task-generation-poster.webp'
+      : ['#hero', '#top', '#main'].includes(landing) ? 'station.webp' : null;
+    if (firstImage) {
+      const hint = document.createElement('link');
+      Object.assign(hint, {rel:'preload', as:'image', fetchPriority:'high', href:'assets/research/' + firstImage});
+      document.head.append(hint);
+    }
+  </script>
   <title>Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation | AgenticTask</title>
   <meta name="description" content="Two agents use a shared task record to build tasks in simulation and test robot execution. Watch the demo and explore the recorded tasks.">
   <meta name="site-kind" content="software"><meta name="page-type" content="software"><meta name="theme-color" content="#f7fafc">
   <meta property="og:title" content="Agentic Scaling of Embodied Tasks in Simulation for Synthetic Data Collection and Policy Evaluation"><meta property="og:type" content="website"><meta property="og:description" content="Task generation and robot execution, connected by a shared task record."><meta property="og:image" content="assets/research/overview.webp"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="research.css?v=synreal-world-vector"><link rel="stylesheet" href="joint-traces.css"><link rel="stylesheet" href="extensions.css">
-  <script defer src="data/research.js"></script><script defer src="js/motion.js"></script><script defer src="js/published.js"></script><script defer src="js/research.js"></script><script defer src="js/joint-traces.js"></script>
-<script>
-// Direct visits open the original research film. Explicit section links take precedence.
-if (!location.hash) addEventListener('DOMContentLoaded', () => {
-  if (location.hash) return;
-  history.replaceState(null, '', location.pathname + location.search + '#overview');
-  document.getElementById('overview').scrollIntoView({behavior:'instant',block:'start'});
-}, {once:true});
-</script>
+  <script defer src="data/research.js"></script><script defer src="js/motion.js?v=initial-viewport"></script><script defer src="js/published.js?v=static-poster"></script><script defer src="js/research.js?v=ondemand-lab"></script><script defer src="js/joint-traces.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,8 +37,15 @@ if (!location.hash) addEventListener('DOMContentLoaded', () => {
   </div></section>
   <section class="band overview" id="overview" aria-labelledby="film-title"><div class="wrap split">
     <div class="film-copy"><div class="eyeline">01 <b></b> Research demo</div><h2 id="film-title">From counter to sink</h2><p>Follow a request to move a banana from the counter into the sink, from task generation to the robot’s final placement.</p><p>Watch the execution agent place the banana in the sink, then see how one instruction becomes 50 variations of the task.</p><div class="film-meta">01:23 <i></i> Conference demo · English captions</div></div>
-    <div class="film-player"><video id="conference" width="1200" height="675" controls playsinline preload="none" aria-labelledby="film-title"></video><p class="media-error" hidden></p><noscript><a href="assets/research/task-generation-1080p60.mp4">Play the 1080p web version</a></noscript><div id="film-caption" class="film-caption"><span>Web player · 1080p</span></div></div>
-  </div><figure class="wrap layouts"><div class="layout-images"><figure><img loading="lazy" src="assets/research/enclosed.webp" alt="Enclosed kitchen simulation environment"><figcaption>Enclosed kitchen</figcaption></figure><figure><img loading="lazy" src="assets/research/lshape.webp" alt="L-shaped kitchen simulation environment"><figcaption>L-shaped kitchen</figcaption></figure><figure><img loading="lazy" src="assets/research/peninsula.webp" alt="Peninsula kitchen simulation environment"><figcaption>Peninsula kitchen</figcaption></figure></div><figcaption>Three RoboCasa layouts used for task variation.</figcaption></figure></section>
+    <div class="film-player"><video id="conference" width="1200" height="675" controls playsinline preload="none" poster="assets/research/task-generation-poster.webp" aria-labelledby="film-title"></video><p class="media-error" hidden></p><noscript><a href="assets/research/task-generation-1080p60.mp4">Play the 1080p web version</a></noscript><div id="film-caption" class="film-caption"><span>Web player · 1080p</span></div></div>
+  </div><figure class="wrap layouts"><div class="layout-images"><figure><img loading="lazy" src="assets/research/enclosed-160h.webp" srcset="assets/research/enclosed-480h.webp 3x" decoding="async" alt="Enclosed kitchen simulation environment"><figcaption>Enclosed kitchen</figcaption></figure><figure><img loading="lazy" src="assets/research/lshape-160h.webp" srcset="assets/research/lshape-480h.webp 3x" decoding="async" alt="L-shaped kitchen simulation environment"><figcaption>L-shaped kitchen</figcaption></figure><figure><img loading="lazy" src="assets/research/peninsula-160h.webp" srcset="assets/research/peninsula-480h.webp 3x" decoding="async" alt="Peninsula kitchen simulation environment"><figcaption>Peninsula kitchen</figcaption></figure></div><figcaption>Three RoboCasa layouts used for task variation.</figcaption></figure></section>
+  <script>
+    // Land on the demo as soon as its markup is ready, including on slow connections.
+    if (!location.hash) {
+      history.replaceState(null, '', location.pathname + location.search + '#overview');
+      document.getElementById('overview').scrollIntoView({behavior:'instant', block:'start'});
+    }
+  </script>
   <section class="band task-lab" id="lab" aria-labelledby="lab-title"><div class="wrap">
     <div class="lab-intro"><h2 id="lab-title">Interactive task lab</h2><p>Choose what to move and where to place it. Replay nine variations side by side.</p></div>
     <div id="lab-host"><p id="lab-fallback">The interactive lab needs JavaScript and an HTTP connection to this site. You can also <a href="#recordings">watch the recorded tasks</a>.</p></div>

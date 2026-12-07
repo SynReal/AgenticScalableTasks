@@ -1,6 +1,6 @@
 /* Local assets and publication switches. Null = do not offer a link or player. */
 window.RESEARCH = {
-  overview: { src:'assets/research/task-generation-1080p60.mp4', fallback:'assets/research/task-generation-720p30.mp4', poster:'assets/research/task-generation-poster.jpg', captions:null },
+  overview: { src:'assets/research/task-generation-1080p60.mp4', fallback:'assets/research/task-generation-720p30.mp4', captions:null },
   recordings: [
     {title:'Place a peach in the sink',tab:'Place in sink',src:'assets/tracks/PickPlaceCounterToSink.mp4',poster:'assets/research/peach.webp',trace:{task:'PickPlaceCounterToSink',file:'data/PickPlaceCounterToSink.joints.json',videoSha256:'a7b68e2b159ddb88ad446d0aa7b753f88c59ffe232b879ba0783ca77d753aa84'}},
     {title:'Turn the toaster oven knob',tab:'Turn oven knob',src:'assets/tracks/AdjustToasterOvenTemperature.mp4',poster:'assets/research/knob.webp',trace:{task:'AdjustToasterOvenTemperature',file:'data/AdjustToasterOvenTemperature.joints.json',videoSha256:'8ff18180aea1c74ed551d711babecf78f7fbb953bb256db3cf9a1df12341aea5'}},

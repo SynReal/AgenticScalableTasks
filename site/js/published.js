@@ -5,7 +5,6 @@
   const conference=$('#conference');
   const original=$('#original-film');
   if(overview.original){original.href=overview.original;original.hidden=false;}
-  if(overview.poster) conference.poster=overview.poster;
   if(overview.src) {
     // The web player deliberately stays on the 1080p encode at every viewport.
     // It is poster-only until the visitor presses play; the original is a

@@ -48,14 +48,34 @@
   }
   const host=$('#lab-host'),fallback=$('#lab-fallback');
   if (/^https?:$/.test(location.protocol)) {
-    const frame=document.createElement('iframe'); let observer;
-    Object.assign(frame,{className:'lab-frame',title:'Pick-and-place task editor and synchronized scene replay',loading:'lazy',src:'lab/index.html'});
-    frame.addEventListener('load',()=>{
-      observer?.disconnect();const main=frame.contentDocument?.getElementById('workbench');
-      if(!main?.querySelector('#pick-word-wheel')){frame.hidden=true;fallback.hidden=false;return}
-      const fit=()=>{frame.style.height=Math.ceil(main.getBoundingClientRect().height)+'px'};
-      fit();observer=new ResizeObserver(fit);observer.observe(main);
-    });host.append(frame);fallback.hidden=true;
+    const placeholder=document.createElement('div');
+    placeholder.className='lab-frame';
+    host.append(placeholder);
+    fallback.hidden=true;
+    function mountLab(){
+      const frame=document.createElement('iframe');
+      frame.className='lab-frame';
+      frame.title='Pick-and-place task editor and synchronized scene replay';
+      frame.addEventListener('load',()=>{
+        const main=frame.contentDocument?.getElementById('workbench');
+        if(!main?.querySelector('#pick-word-wheel')){frame.hidden=true;fallback.hidden=false;return}
+        const fit=()=>{frame.style.height=Math.ceil(main.getBoundingClientRect().height)+'px'};
+        fit();
+        new ResizeObserver(fit).observe(main);
+      },{once:true});
+      frame.src='lab/index.html';
+      placeholder.replaceWith(frame);
+    }
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(!entries.some(entry=>entry.isIntersecting))return;
+        observer.disconnect();
+        mountLab();
+      },{rootMargin:'120px 0px'});
+      observer.observe(placeholder);
+    }else{
+      mountLab();
+    }
   }
   const nav=$('#hero-resources');
   for(const {name,shortName=name,url} of resources){

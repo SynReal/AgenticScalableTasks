@@ -20,7 +20,10 @@
   function watch(box,{threshold=.29,lane=null,ready=()=>true}={}){
     if(!box)return;
     const s={box,ready,lane,inside:false,eligible:false,played:false,fromAbove:false,version:0};states.set(box,s);
-    if(!reduced.matches)box.dataset.entrance='waiting';
+    // Keep content visible on arrival. Animate later entries after the user scrolls.
+    const rect=box.getBoundingClientRect();
+    if(rect.top<innerHeight && rect.bottom>0)show(s);
+    else if(!reduced.matches)box.dataset.entrance='waiting';
     const observer=new IntersectionObserver(([entry])=>{
       const {boundingClientRect:r,intersectionRect:v}=entry;
       s.inside=entry.isIntersecting&&v.height>0;
