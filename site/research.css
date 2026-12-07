@@ -58,14 +58,11 @@
 .company-branding .industry-affiliation { display:grid; justify-items:start; align-items:start; gap:2px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none }
 .synreal-world-lockup { display:flex; align-items:center; gap:clamp(6px,.6vw,9px) }
 .synreal-world-symbol { display:block; flex:none; width:clamp(29px,2.9vw,40px); height:auto; overflow:hidden }
-/* Scale both words together: the artwork at 3.05em wide matches the visible height of the Arial lettering. */
-.synreal-world-wordmark { display:flex; align-items:center; gap:.22em; font:500 clamp(39px,3.25vw,46px)/1 Arial,sans-serif }
-.company-branding .synreal-world-wordmark img { display:block; flex:none; width:3.05em; height:auto }
-.synreal-world-wordmark b { color:#37465b; font:inherit }
+.synreal-world-wordmark { display:block; flex:none; width:clamp(207px,17.25vw,244px); height:auto }
 .company-branding .industry-affiliation span { margin-left:2px; padding:0; border:0; color:#26354d; font-size:15px; font-weight:600; letter-spacing:.035em; line-height:1.2; white-space:nowrap }
 @media(max-width:700px) {
   .company-branding .industry-affiliation { gap:2px }
-  .synreal-world-wordmark { font-size:clamp(32px,10.1vw,39.6px) }
+  .synreal-world-wordmark { width:clamp(170px,53.6vw,210px) }
 
   .company-branding .industry-affiliation span { font-size:14px }
 }
