@@ -1,6 +1,6 @@
 # Agentic Scalable Tasks
 
-**Interactive project website:** source is in [`site/`](site/). A repository administrator must enable GitHub Pages with GitHub Actions in Settings before the public experience URL can go live.
+**[Open the project website](https://synreal.github.io/AgenticScalableTasks/)**
 
 A local chat workspace for creating and executing RoboCasa manipulation tasks. Describe a kitchen task, inspect the generated scene, and decide whether to save it. Run a saved task with the Codex execution agent and inspect its native result, recording and request count in the conversation.
 
