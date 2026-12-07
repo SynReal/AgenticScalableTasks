@@ -10,8 +10,5 @@ __pycache__/
 *.log
 .DS_Store
 
-# Private manuscript and exported figures
+# Private manuscript
 AgenticTask.pdf
-paper-framework.pdf
-paper-framework.webp
-paper-execution-tracks.pdf

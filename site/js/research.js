@@ -75,6 +75,7 @@
   motion.watch($('.film-player'),{threshold:.34,lane:'overview'});
   motion.watch($('.layout-images'),{threshold:.52,lane:'overview'});
   motion.watch($('#lab > .wrap'),{threshold:.2});
+  motion.watch($('.framework'),{threshold:.25});
   motion.watch($('.resource-intro'),{threshold:.32});
   motion.watch($('.sample-window'),{threshold:.35});
   motion.watch($('#links'),{threshold:.42});
