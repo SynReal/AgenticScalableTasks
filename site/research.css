@@ -64,11 +64,14 @@
 
 .byline .company-branding { display:flex; margin:0; padding:0; list-style:none }
 .company-branding .industry-affiliation { display:grid; justify-items:start; align-items:start; gap:2px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none }
-.company-branding .industry-affiliation img { width:clamp(184px,15vw,210px); height:auto; max-width:54vw; object-fit:contain }
+.synreal-world-wordmark { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5%; width:clamp(184px,15vw,210px); max-width:54vw }
+.company-branding .synreal-world-wordmark img { display:block; width:100%; height:auto }
+.synreal-world-wordmark b { color:#37465b; font:500 clamp(20px,1.7vw,25px)/1 Arial,sans-serif }
 .company-branding .industry-affiliation span { margin-left:2px; padding:0; border:0; color:#26354d; font-size:15px; font-weight:600; letter-spacing:.035em; line-height:1.2; white-space:nowrap }
 @media(max-width:700px) {
   .company-branding .industry-affiliation { gap:2px }
-  .company-branding .industry-affiliation img { width:clamp(158px,46vw,178px); max-width:54vw }
+  .synreal-world-wordmark { width:clamp(158px,46vw,178px) }
+  .synreal-world-wordmark b { font-size:20px }
   .company-branding .industry-affiliation span { font-size:14px }
 }
 
