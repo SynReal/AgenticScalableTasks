@@ -34,7 +34,7 @@ The app has two agent harnesses. The task-generation harness interprets chat req
 npm start
 ```
 
-Open **http://127.0.0.1:8087** on that computer. Keep the terminal open. The server listens only on loopback and accepts one native job at a time. If you already installed the pinned RoboCasa and RoboSuite revisions and assets, set `AST_PYTHON` in `.env` to that environment's absolute Python executable and run `npm run catalog`. Rebuild the catalog after changing assets. If using a different data disk, set `AST_DATA` to a private writable local directory.
+Keep the terminal running and open the address it prints in a browser on the same computer. The server listens only on loopback and accepts one native job at a time. If you already installed the pinned RoboCasa and RoboSuite revisions and assets, set `AST_PYTHON` in `.env` to that environment's absolute Python executable and run `npm run catalog`. Rebuild the catalog after changing assets. If using a different data disk, set `AST_DATA` to a private writable local directory.
 
 ## Try the whole workflow
 
