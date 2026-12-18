@@ -1,7 +1,7 @@
 // Local enhancements to the deployed project page. published.js owns its film,
 // video dialog, featured gallery, citations and scroll effects.
 (() => {
-  const $=s=>document.querySelector(s),resources=window.RESEARCH.resources;
+  const $=s=>document.querySelector(s);
   // Only the header and hero shortcuts travel through the document. Deep links,
   // downloads, the gallery rail and ordinary scrolling keep their native behavior.
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -77,14 +77,6 @@
       mountLab();
     }
   }
-  const nav=$('#hero-resources');
-  for(const {name,shortName=name,url} of resources){
-    const item=document.createElement(url?'a':'span');item.textContent=shortName;
-    const suffix=document.createElement(url?'span':'small');
-    if(url){item.href=url;item.setAttribute('aria-label','Open '+name);suffix.setAttribute('aria-hidden','true');suffix.textContent='↗'}else suffix.textContent='Coming soon';
-    item.append(suffix);nav.append(item);
-  }
-  nav.hidden=!nav.childElementCount;
   document.addEventListener('play',e=>{if(e.target instanceof HTMLVideoElement)for(const other of document.querySelectorAll('video'))if(other!==e.target&&!other.paused)other.pause()},true);
   const inspector=$('#recordings [data-joint-study]'),pauseTrace=()=>inspector.querySelector('video')?.pause();
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!document.fullscreenElement&&document.pictureInPictureElement!==inspector.querySelector('video'))pauseTrace()}).observe(inspector);
